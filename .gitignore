@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Soumissions des formulaires (données locales)
+data/

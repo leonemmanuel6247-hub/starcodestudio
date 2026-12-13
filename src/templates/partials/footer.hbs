@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      {{#if site.logo}}<img class="footer-logo" src="{{site.logo}}" alt="">{{/if}}
+      <div class="footer-brand">{{site.title}}</div>
+      {{#if site.tagline}}<p class="footer-tagline">{{site.tagline}}</p>{{/if}}
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Coordonnées</div>
+      {{#if site.address}}<p>📍 {{site.address}}</p>{{/if}}
+      {{#if site.phone}}<p>📞 <a href="tel:{{site.phoneHref}}">{{site.phone}}</a></p>{{/if}}
+      {{#if site.whatsapp}}<p>💬 <a href="https://wa.me/{{site.whatsappHref}}" target="_blank" rel="noopener">{{site.whatsapp}}</a></p>{{/if}}
+      {{#if site.email}}<p>📧 <a href="mailto:{{site.email}}">{{site.email}}</a></p>{{/if}}
+      {{#if site.schedule}}<p>🕐 {{site.schedule}}</p>{{/if}}
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Pages</div>
+      {{#each site.nav}}<a href="{{slug}}.html">{{label}}</a>{{/each}}
+      <a href="conditions.html">Conditions générales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-title">Suivez-nous</div>
+      <div class="footer-socials">
+        {{#if site.social.facebook}}<a class="social-btn" href="{{site.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/if}}
+        {{#if site.social.instagram}}<a class="social-btn" href="{{site.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{{/if}}
+        {{#if site.social.tiktok}}<a class="social-btn" href="{{site.social.tiktok}}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>{{/if}}
+        {{#if site.social.linkedin}}<a class="social-btn" href="{{site.social.linkedin}}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>{{/if}}
+        {{#if site.whatsapp}}<a class="social-btn" href="https://wa.me/{{site.whatsappHref}}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>{{/if}}
+      </div>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>© {{site.year}} {{site.title}}</span>
+    <span>Propulsé par Star Code Studio</span>
+  </div>
+</footer>

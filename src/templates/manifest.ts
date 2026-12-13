@@ -1,59 +1,84 @@
-import { SiteConfig } from '../types';
+/* Catalogue des modèles — cf. cahier des charges §3 et §4.1.
+   Chaque modèle déclare ses pages, leurs sections (dans l'ordre) et sa configuration par défaut. */
+
+import { SectionType, SiteConfig, TemplateKey } from '../types';
+
+export interface TemplatePage {
+  slug: string;
+  label: string;
+  sections: SectionType[];
+}
 
 export interface TemplateDefinition {
   id: string;
+  /** Clé stockée dans SiteConfig.template. */
+  key: TemplateKey;
   name: string;
   description: string;
-  category: 'business' | 'portfolio' | 'universal';
-  pages: string[];
-  previewImage: string;
+  category: 'education' | 'business' | 'portfolio' | 'universal';
+  pages: TemplatePage[];
   defaultConfig: Partial<SiteConfig>;
 }
 
 export const TEMPLATES: TemplateDefinition[] = [
   {
-    id: 'business-elegance',
-    name: 'Élégance',
-    description: 'Site vitrine professionnel avec services et témoignages',
-    category: 'business',
-    pages: ['index', 'contact', 'inscription'],
-    previewImage: '/templates/business-elegance.png',
+    id: 'ressources',
+    key: 'standard',
+    name: 'Standard',
+    description:
+      'Portail de ressources sur une page : titre, accroche et liste de documents, images ou vidéos.',
+    category: 'education',
+    pages: [{ slug: 'index', label: 'Accueil', sections: ['hero', 'resources'] }],
     defaultConfig: {
       theme: 'neon',
-      primaryColor: '#0f766e',
+      primaryColor: '#06b6d4',
+      fontFamily: 'Outfit',
       bgColor: '#020617',
       textColor: '#ffffff',
-      template: 'multipage',
     },
   },
   {
-    id: 'portfolio-minimal',
-    name: 'Minimal',
-    description: 'Portfolio épuré avec projets et compétences',
-    category: 'portfolio',
-    pages: ['index', 'contact'],
-    previewImage: '/templates/portfolio-minimal.png',
+    id: 'ressources-protege',
+    key: 'locked',
+    name: 'Protégé',
+    description:
+      'Portail à accès réservé : écran de mot de passe et contenu chiffré (AES-GCM + PBKDF2) à la génération.',
+    category: 'education',
+    pages: [{ slug: 'index', label: 'Accueil', sections: ['hero', 'protected-slot'] }],
     defaultConfig: {
-      theme: 'white',
-      primaryColor: '#334155',
-      bgColor: '#ffffff',
-      textColor: '#1e293b',
-      template: 'multipage',
+      theme: 'neon',
+      primaryColor: '#06b6d4',
+      fontFamily: 'Outfit',
+      bgColor: '#020617',
+      textColor: '#ffffff',
     },
   },
   {
     id: 'universal-three',
-    name: 'Universel 3-pages',
-    description: 'Modèle de base avec accueil, contact et inscription',
+    key: 'multipage',
+    name: 'Universel 3 pages',
+    description:
+      'Site complet : accueil (services, ressources, témoignages, chiffres), contact et inscription.',
     category: 'universal',
-    pages: ['index', 'contact', 'inscription'],
-    previewImage: '/templates/universal-three.png',
+    pages: [
+      {
+        slug: 'index',
+        label: 'Accueil',
+        sections: ['hero', 'about', 'services', 'resources', 'why', 'testimonials', 'stats', 'cta'],
+      },
+      { slug: 'contact', label: 'Contact', sections: ['contact-info'] },
+      { slug: 'inscription', label: 'Inscription', sections: ['signup-form'] },
+    ],
     defaultConfig: {
       theme: 'cosmic',
-      primaryColor: '#3b82f6',
+      primaryColor: '#a855f7',
+      fontFamily: 'Outfit',
       bgColor: '#020617',
       textColor: '#ffffff',
-      template: 'multipage',
     },
   },
 ];
+
+export function getTemplate(key: TemplateKey | string | undefined): TemplateDefinition {
+  return TEMPLATES.find(t => t.key === key) ?? TEMPLATES[0];
+}

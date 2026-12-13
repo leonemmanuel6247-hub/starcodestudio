@@ -1,0 +1,15 @@
+{{#if hasContent}}
+<section class="section" id="a-propos">
+  <h2 class="section-title">Qui sommes-nous ?</h2>
+  <div class="section-grid">
+    {{#if mission}}<div class="panel-info"><h3 class="info-title">Notre mission</h3><p>{{mission}}</p></div>{{/if}}
+    {{#if vision}}<div class="panel-info"><h3 class="info-title">Notre vision</h3><p>{{vision}}</p></div>{{/if}}
+  </div>
+  {{#if values.length}}
+  <div class="values-wrap">
+    <strong class="values-title">Nos valeurs</strong>
+    <div class="values-list">{{#each values}}<span class="pill">{{this}}</span>{{/each}}</div>
+  </div>
+  {{/if}}
+</section>
+{{/if}}

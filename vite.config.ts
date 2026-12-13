@@ -67,6 +67,11 @@ function aistudioMediaPlugin(): Plugin {
 export default defineConfig(() => {
   return {
     plugins: [react(), tailwindcss(), aistudioMediaPlugin()],
+    // Vitest : traiter le CSS pour que les imports `*.css?raw` du moteur
+    // renvoient bien le contenu des feuilles de style des sites générés.
+    test: {
+      css: true,
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

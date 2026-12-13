@@ -1,0 +1,34 @@
+<section class="section contact-grid">
+  <div>
+    <h2 class="section-title align-left">Coordonnées</h2>
+    <ul class="contact-list">
+      {{#if site.address}}<li>📍 {{site.address}}</li>{{/if}}
+      {{#if site.phone}}<li>📞 <a href="tel:{{site.phoneHref}}">{{site.phone}}</a></li>{{/if}}
+      {{#if site.whatsapp}}<li>💬 <a href="https://wa.me/{{site.whatsappHref}}" target="_blank" rel="noopener">{{site.whatsapp}}</a></li>{{/if}}
+      {{#if site.email}}<li>📧 <a href="mailto:{{site.email}}">{{site.email}}</a></li>{{/if}}
+      {{#if site.schedule}}<li>🕐 {{site.schedule}}</li>{{/if}}
+    </ul>
+    {{#if site.hasSocials}}
+    <div class="contact-socials">
+      {{#if site.social.facebook}}<a class="social-btn" href="{{site.social.facebook}}" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook" aria-hidden="true"></i></a>{{/if}}
+      {{#if site.social.instagram}}<a class="social-btn" href="{{site.social.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>{{/if}}
+      {{#if site.social.tiktok}}<a class="social-btn" href="{{site.social.tiktok}}" target="_blank" rel="noopener" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a>{{/if}}
+      {{#if site.social.linkedin}}<a class="social-btn" href="{{site.social.linkedin}}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>{{/if}}
+      {{#if site.whatsapp}}<a class="social-btn" href="https://wa.me/{{site.whatsappHref}}" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>{{/if}}
+    </div>
+    {{/if}}
+  </div>
+  <div>
+    <h2 class="section-title align-left">Envoyez-nous un message</h2>
+    <form class="form-card" data-form="contact">
+      <label for="c-name">Nom <input id="c-name" name="name" required autocomplete="name" placeholder="Votre nom"></label>
+      <label for="c-email">E-mail <input id="c-email" name="email" type="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+      <label for="c-phone">Téléphone <input id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="+228 00 00 00 00"></label>
+      <label for="c-subject">Sujet <input id="c-subject" name="subject" placeholder="Objet de votre message"></label>
+      <label for="c-msg">Message <textarea id="c-msg" name="message" rows="5" required placeholder="Votre message"></textarea></label>
+      <input name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Envoyer</button>
+      <p class="notice" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>

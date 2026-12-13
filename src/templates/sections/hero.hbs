@@ -1,0 +1,10 @@
+<section class="hero">
+  <h1 class="hero-title">{{title}}</h1>
+  {{#if tagline}}<p class="hero-tagline">{{tagline}}</p>{{/if}}
+  {{#if description}}<p class="hero-desc">{{description}}</p>{{/if}}
+  {{#if buttons.length}}
+  <div class="cta-row">
+    {{#each buttons}}<a class="cta {{style}}" href="{{url}}">{{label}}</a>{{/each}}
+  </div>
+  {{/if}}
+</section>

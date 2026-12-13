@@ -1,0 +1,13 @@
+<header class="site-header">
+  {{#if site.logo}}<img class="brand-logo" src="{{site.logo}}" alt="Logo {{site.title}}">{{/if}}
+  <p class="brand">{{site.title}}</p>
+  {{#if site.developer}}<p class="credit">Développé par {{site.developer}}</p>{{/if}}
+  {{#if site.nav.length}}
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-principale">☰ Menu</button>
+  <nav id="nav-principale" class="site-nav" aria-label="Navigation principale">
+    {{#each site.nav}}
+      <a href="{{slug}}.html" {{#if active}}aria-current="page"{{/if}}>{{label}}</a>
+    {{/each}}
+  </nav>
+  {{/if}}
+</header>

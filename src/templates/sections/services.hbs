@@ -1,0 +1,15 @@
+{{#if items.length}}
+<section class="section">
+  <h2 class="section-title">Nos services</h2>
+  <div class="cards-grid service-grid">
+    {{#each items}}
+    <article class="service-card">
+      <h3>{{name}}</h3>
+      <p>{{description}}</p>
+      {{#if price}}<div class="service-price">{{price}}</div>{{/if}}
+      <a class="cta cta-ghost service-more" href="contact.html">En savoir plus</a>
+    </article>
+    {{/each}}
+  </div>
+</section>
+{{/if}}

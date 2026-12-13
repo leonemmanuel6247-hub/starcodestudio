@@ -1,0 +1,12 @@
+{{#if items.length}}
+<section class="section stats-section">
+  <div class="stats-grid">
+    {{#each items}}
+    <div class="stat-card">
+      <div class="stat-value">{{value}}</div>
+      <div class="stat-label">{{label}}</div>
+    </div>
+    {{/each}}
+  </div>
+</section>
+{{/if}}

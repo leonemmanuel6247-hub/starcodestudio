@@ -1,0 +1,14 @@
+{{#if items.length}}
+<section class="section resources-section" id="nos-ressources">
+  <h2 class="section-title">Nos ressources</h2>
+  {{#each items}}
+  <article class="resource media-{{mediaPosition}}">
+    <h3 class="resource-title size-{{size}}">{{title}}</h3>
+    {{{mediaHtml}}}
+    <div class="resource-text">{{{descriptionHtml}}}</div>
+    {{#if link}}<a class="resource-link" href="{{link}}" target="_blank" rel="noopener">Voir plus &rarr;</a>{{/if}}
+    <div class="clear"></div>
+  </article>
+  {{/each}}
+</section>
+{{/if}}
